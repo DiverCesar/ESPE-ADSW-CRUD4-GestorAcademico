@@ -1,5 +1,6 @@
 package ec.edu.espe.gestoracademico.logica;
 
+import ec.edu.espe.gestoracademico.datos.ColeccionEstudiantes;
 import ec.edu.espe.gestoracademico.datos.IteradorEstudiantes;
 import ec.edu.espe.gestoracademico.datos.RepositorioEstudiante;
 import ec.edu.espe.gestoracademico.modelo.Estudiante;
@@ -113,6 +114,10 @@ public class ControlEstudiante {
 
     public IteradorEstudiantes obtenerIteradorNoAprobados() {
         return repositorio.crearIteradorNoAprobados();
+    }
+
+    public ColeccionEstudiantes getColeccion() {
+        return repositorio;
     }
 
     public int cantidadTotal() {
