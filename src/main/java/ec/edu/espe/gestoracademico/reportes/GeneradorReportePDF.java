@@ -62,28 +62,29 @@ public class GeneradorReportePDF {
         try (FileOutputStream salida = new FileOutputStream(archivoDestino)) {
             PdfWriter.getInstance(documento, salida);
             documento.open();
+            try {
+                agregarEncabezadoInstitucional(documento);
 
-            agregarEncabezadoInstitucional(documento);
+                PdfPTable tabla = crearTablaReporte();
+                boolean filaAlterna = false;
 
-            PdfPTable tabla = crearTablaReporte();
-            boolean filaAlterna = false;
+                while (iterador.tieneSiguiente()) {
+                    Estudiante estudiante = iterador.siguiente();
+                    Color fondoFila = filaAlterna ? FONDO_ALTERNO : Color.WHITE;
+                    agregarFilaEstudiante(tabla, estudiante, fondoFila, estiloNoAprobado);
+                    filaAlterna = !filaAlterna;
+                    totalNoAprobados++;
+                }
 
-            while (iterador.tieneSiguiente()) {
-                Estudiante estudiante = iterador.siguiente();
-                Color fondoFila = filaAlterna ? FONDO_ALTERNO : Color.WHITE;
-                agregarFilaEstudiante(tabla, estudiante, fondoFila, estiloNoAprobado);
-                filaAlterna = !filaAlterna;
-                totalNoAprobados++;
+                documento.add(tabla);
+                agregarPieResumen(documento, totalRegistrados, totalNoAprobados);
+            } finally {
+                if (documento.isOpen()) {
+                    documento.close();
+                }
             }
-
-            documento.add(tabla);
-            agregarPieResumen(documento, totalRegistrados, totalNoAprobados);
         } catch (DocumentException ex) {
             throw new IOException("No se pudo construir el documento PDF: " + ex.getMessage(), ex);
-        } finally {
-            if (documento.isOpen()) {
-                documento.close();
-            }
         }
 
         return totalNoAprobados;
