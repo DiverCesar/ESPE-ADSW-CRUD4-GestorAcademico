@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class RepositorioEstudiante {
+// [PATRON: ITERATOR] Agregado concreto que expone recorridos mediante iteradores
+public class RepositorioEstudiante implements ColeccionEstudiantes {
 
     private final List<Estudiante> estudiantes = new ArrayList<>();
 
@@ -53,5 +54,17 @@ public class RepositorioEstudiante {
 
     public int cantidadTotal() {
         return estudiantes.size();
+    }
+
+    // [PATRON: ITERATOR] Fabrica el iterador secuencial de todos los estudiantes
+    @Override
+    public IteradorEstudiantes crearIteradorTodos() {
+        return new IteradorTodosEstudiantes(estudiantes);
+    }
+
+    // [PATRON: ITERATOR] Fabrica el iterador filtrado de estudiantes no aprobados
+    @Override
+    public IteradorEstudiantes crearIteradorNoAprobados() {
+        return new IteradorNoAprobados(estudiantes);
     }
 }
